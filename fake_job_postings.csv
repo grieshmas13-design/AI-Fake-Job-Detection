@@ -1,0 +1,21 @@
+﻿job_id,title,company_profile,description,requirements,benefits,fraudulent
+1,Software Developer,Tech Solutions,Develop web applications using Python and Java,Knowledge of programming,Health insurance,0
+2,Data Analyst,Data Insights,Analyze business data and prepare reports,SQL and Excel skills,Paid leave,0
+3,Web Developer,Creative Labs,Build and maintain responsive websites,HTML CSS JavaScript,Flexible hours,0
+4,Python Developer,CodeWorks,Develop Python applications and APIs,Python programming,Remote work,0
+5,Network Engineer,Network Systems,Manage and maintain computer networks,Networking knowledge,Medical insurance,0
+6,Java Developer,Enterprise Tech,Develop enterprise applications using Java,Java and SQL,Training opportunities,0
+7,Database Administrator,DataCore,Manage databases and ensure data security,SQL and database knowledge,Paid holidays,0
+8,UI Designer,Design Studio,Create user friendly website interfaces,Design portfolio,Flexible schedule,0
+9,IT Support Engineer,Support Systems,Provide technical support to employees,Computer troubleshooting,Health benefits,0
+10,Cloud Engineer,CloudTech,Maintain cloud infrastructure and deployments,Cloud computing knowledge,Professional development,0
+11,Online Data Entry,Unknown Company,Earn Rs 50000 weekly with no experience required,Pay registration fee immediately,Guaranteed income,1
+12,Work From Home,ABC Services,Pay Rs 2000 upfront to receive your job offer,No skills needed,Instant employment,1
+13,Easy Money Jobs,Unknown Agency,Send your bank details to receive your salary,No interview required,Guaranteed job,1
+14,Online Typing Job,Quick Money Ltd,Earn huge money daily with no experience,Pay processing fee,Limited vacancies,1
+15,Home Based Work,Unknown Company,Pay a security deposit before starting work,No qualifications needed,Guaranteed salary,1
+16,Simple Data Entry,ABC Online,Send your OTP and bank details to get hired,No interview required,Immediate joining,1
+17,Remote Assistant,Unknown Agency,Pay registration fee to unlock your job,No experience required,High guaranteed salary,1
+18,Online Form Filling,Quick Jobs,Pay upfront to receive daily work assignments,No skills needed,Unlimited income,1
+19,Work From Home,Unknown Company,Send your password and bank details for verification,No interview needed,Instant job offer,1
+20,Easy Online Work,ABC Services,Pay processing fee and earn huge money instantly,No experience required,Guaranteed employment,1
