@@ -1,0 +1,5 @@
+.env
+fake_job_postings.csv
+venv/
+__pycache__/
+*.pyc

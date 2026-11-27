@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fake Job Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        header span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 35px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+            padding: 0 20px 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px #00000008;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 20px 0 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+            flex: 1;
+        }
+
+        .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .primary:disabled {
+            background: #94a3b8;
+            cursor: wait;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result h2 {
+            margin-bottom: 12px;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .meter {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 20px;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0;
+            background: #2563eb;
+            transition: width 0.5s;
+        }
+
+        #warnings {
+            padding-left: 20px;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Prediction history styles */
+        .history {
+            margin-top: 30px;
+        }
+
+        .history h2 {
+            margin-bottom: 8px;
+        }
+
+        .history-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .history-table th {
+            background: #f1f5f9;
+        }
+
+        .history-table td {
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            header {
+                padding: 18px 5%;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">JobShield AI</div>
+        <span>Fake Job Detection System</span>
+    </header>
+
+    <section class="hero">
+        <div class="tag">AI-Powered Job Safety</div>
+        <h1>Detect Fake Jobs Before You Apply</h1>
+        <p>
+            Analyze job descriptions, identify suspicious patterns,
+            and make safer career decisions.
+        </p>
+    </section>
+
+    <main>
+        <div class="card">
+            <h2>Analyze a Job Posting</h2>
+
+            <p class="note">
+                Enter the job details below to check for suspicious
+                recruitment patterns.
+            </p>
+
+            <form id="jobForm">
+                <label for="jobTitle">Job Title</label>
+                <input
+                    type="text"
+                    id="jobTitle"
+                    placeholder="Example: Software Developer"
+                >
+
+                <label for="company">Company Name</label>
+                <input
+                    type="text"
+                    id="company"
+                    placeholder="Enter company name"
+                >
+
+                <label for="description">Job Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Paste the complete job description here..."
+                    required
+                ></textarea>
+
+                <div class="buttons">
+                    <button type="submit" class="primary" id="analyzeBtn">
+                        Analyze Job Posting
+                    </button>
+
+                    <button type="button" class="secondary" id="demoBtn">
+                        Try Demo
+                    </button>
+                </div>
+            </form>
+
+            <div class="result" id="result">
+                <h2 id="resultTitle">Analysis Result</h2>
+                <p id="resultMessage"></p>
+
+                <div class="score" id="score">0%</div>
+                <p>Estimated fake-job probability</p>
+
+                <div class="meter">
+                    <div class="meter-fill" id="meterFill"></div>
+                </div>
+
+                <h3>Detection Details</h3>
+                <ul id="warnings"></ul>
+
+                <p class="note" id="recommendation"></p>
+            </div>
+
+            <!-- Prediction history -->
+            <div class="history">
+                <h2>Prediction History</h2>
+                <p class="note">
+                    Jobs analyzed during this session appear here.
+                </p>
+
+                <div class="history-table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Job</th>
+                                <th>Company</th>
+                                <th>Prediction</th>
+                                <th>Fake Probability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyBody">
+                            <tr>
+                                <td colspan="4">No predictions yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="note">
+                Demo notice: This prototype uses a machine-learning model
+                and does not verify an employer's identity. Always verify
+                job offers independently.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        AI Fake Job Detection System | Student Project Demo
+    </footer>
+
+    <script>
+        const form = document.getElementById("jobForm");
+        const result = document.getElementById("result");
+        const demoBtn = document.getElementById("demoBtn");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const historyBody = document.getElementById("historyBody");
+
+        // Add a successful prediction to the history table.
+        function addToHistory(title, company, prediction, probability) {
+            // Remove the initial "No predictions yet" row.
+            if (historyBody.querySelector("td[colspan]")) {
+                historyBody.innerHTML = "";
+            }
+
+            const row = document.createElement("tr");
+
+            const values = [
+                title || "Untitled job",
+                company || "Not provided",
+                prediction,
+                Number.isFinite(probability)
+                    ? probability.toFixed(2) + "%"
+                    : "Unavailable"
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            // Show the newest prediction at the top.
+            historyBody.prepend(row);
+        }
+
+        // Fill the form with a sample suspicious job posting.
+        demoBtn.addEventListener("click", function () {
+            document.getElementById("jobTitle").value =
+                "Work From Home Data Entry";
+
+            document.getElementById("company").value =
+                "ABC Online Services";
+
+            document.getElementById("description").value =
+                "Earn Rs. 50000 per week from home. " +
+                "No experience required. Guaranteed job. " +
+                "Pay Rs. 2000 registration fee immediately. " +
+                "Limited vacancies. Send your bank details " +
+                "to receive your salary.";
+
+            form.requestSubmit();
+        });
+
+        // Send the entered job details to the Flask API.
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const title =
+                document.getElementById("jobTitle").value.trim();
+
+            const company =
+                document.getElementById("company").value.trim();
+
+            const description =
+                document.getElementById("description").value.trim();
+
+            if (!description) {
+                alert("Please enter a job description.");
+                return;
+            }
+
+            const jobData = {
+                title: title,
+                company: company,
+                description: description
+            };
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = "Analyzing...";
+            result.style.display = "block";
+
+            document.getElementById("resultTitle").textContent =
+                "Analyzing job posting...";
+
+            document.getElementById("resultMessage").textContent =
+                "Please wait while the model checks the job details.";
+
+            document.getElementById("warnings").innerHTML = "";
+            document.getElementById("recommendation").textContent = "";
+
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/predict",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(jobData)
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("The API returned an error.");
+                }
+
+                const data = await response.json();
+
+                const prediction = Number(data.prediction);
+                const probability = Number(data.fake_probability);
+                const isFake = prediction === 1;
+
+                const predictionText =
+                    data.result ||
+                    (isFake ? "Potentially Fake" : "Likely Genuine");
+
+                document.getElementById("resultTitle").textContent =
+                    predictionText;
+
+                document.getElementById("resultMessage").textContent =
+                    data.message ||
+                    "The model has completed its analysis.";
+
+                document.getElementById("score").textContent =
+                    Number.isFinite(probability)
+                        ? probability.toFixed(2) + "%"
+                        : "Unavailable";
+
+                document.getElementById("meterFill").style.width =
+                    Number.isFinite(probability)
+                        ? Math.min(Math.max(probability, 0), 100) + "%"
+                        : "0%";
+
+                const warnings = document.getElementById("warnings");
+                const warningItem = document.createElement("li");
+
+                warningItem.textContent = isFake
+                    ? "The model detected patterns associated with fraudulent job postings."
+                    : "The model did not classify this posting as fraudulent.";
+
+                warnings.appendChild(warningItem);
+
+                document.getElementById("recommendation").textContent =
+                    "This is a model prediction, not proof that a job is fake or genuine. " +
+                    "Verify the employer and never pay fees or share sensitive information " +
+                    "without independently confirming the opportunity.";
+
+                // Add this successful analysis to prediction history.
+                addToHistory(
+                    title,
+                    company,
+                    predictionText,
+                    probability
+                );
+
+            } catch (error) {
+                document.getElementById("resultTitle").textContent =
+                    "Could Not Connect to the API";
+
+                document.getElementById("resultMessage").textContent =
+                    "Make sure your Flask backend is running at " +
+                    "http://127.0.0.1:5000 and try again.";
+
+                document.getElementById("score").textContent = "--";
+                document.getElementById("meterFill").style.width = "0%";
+
+                document.getElementById("warnings").innerHTML = "";
+
+                document.getElementById("recommendation").textContent =
+                    "If the backend is running, check the browser console for an error.";
+
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = "Analyze Job Posting";
+
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+            }
+        });
+    </script>
+</body>
+</html>
